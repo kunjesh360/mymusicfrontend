@@ -1,6 +1,7 @@
 import React from "react";
 import { useRecoilValue } from "recoil";
 import { searchResultsAtom } from "../store/atoms/song";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const SongResultList = () => {
   const results = useRecoilValue(searchResultsAtom); // 🧠 Read from Recoil
@@ -11,7 +12,7 @@ const formatDuration = (seconds) => {
 };
   const handleAddToSpace = async (song) => {
     try {
-      const res = await fetch("https://mymusicbakend.vercel.app/api/space/add", {
+      const res = await fetch(`${API_URL}/api/space/add`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -3,6 +3,10 @@ import axios from "axios";
 import { debounce } from "lodash";
 import {  useSetRecoilState } from "recoil";
 import { searchResultsAtom } from "../store/atoms/song";
+  
+
+const API_URL = import.meta.env.VITE_API_URL;
+console.log("api ",API_URL);
 
 const SongSearch = () => {
 
@@ -23,7 +27,7 @@ const SongSearch = () => {
     }
 
     try {
-      const res = await axios.get(`https://mymusicbakend.vercel.app/api/song/search?q=${value}`);
+      const res = await axios.get(`${API_URL}/api/song/search?q=${value}`);
       setSuggestions(res.data.suggestions || []);
       setSelectedIndex(-1);
     } catch (err) {
@@ -44,7 +48,7 @@ const SongSearch = () => {
     setQuery(song);
     setSuggestions([]);
     try {
-      const res = await axios.post("https://mymusicbakend.vercel.app/api/song/addsong", {
+      const res = await axios.post(`${API_URL}/api/song/addsong`, {
         query: song,
       });
       console.log("song response===",res.data.data);
